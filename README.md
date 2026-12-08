@@ -15,13 +15,34 @@ network.
 
 ### Two ways to run it
 
-| | how | agreement with the published models |
+| | how | status |
 |---|---|---|
-| **convenient** | Colab, or `pip install mordredcommunity rdkit==2025.3.2 scikit-learn` | **0.01 log units** on the notebook's reference structure |
-| **exact** | the pinned environment in `04_models_and_environment/env/environment.yml` (Python 3.11, mordred 1.2.0, scikit-learn 1.2.1) | **bitwise identical** |
+| **pinned** | build `04_models_and_environment/env/environment.yml` (Python 3.11, mordred 1.2.0, scikit-learn 1.2.1) | **the published values.** Reproduces the models bitwise |
+| **Colab** | click the badge; Step 1 installs what that runtime supports | convenient, but **not guaranteed** — Colab's packages change without notice |
 
-Step 1 of the notebook detects Colab. On Colab it installs the packages that runtime supports;
-anywhere else it installs nothing, so a pinned environment is left exactly as it is.
+Cite and reproduce from the pinned environment. Use Colab to try the predictor.
+
+`mordred` 1.2.0 cannot be installed on Colab at all: it requires numpy 1.x, which has no build
+for the Python version Colab now runs. Step 1 therefore installs `mordredcommunity`, the
+maintained fork, and requires `scikit-learn >= 1.9`.
+
+Both of those choices were tested. In a controlled Python 3.13 environment — numpy 2,
+networkx 3, scikit-learn 1.9.1, mordredcommunity 2.1.0 — predictions matched the pinned
+environment **bitwise on all 1,452 held-out compounds**; of the 31 model descriptors only
+`GATS8m` differed at all, by at most 4.4e-16, which changed no prediction. scikit-learn 1.2.1
+and 1.9.1 also agree exactly, while 1.6.1, which Colab preinstalls, was observed to shift a
+prediction by about 0.01 log units — hence the floor.
+
+That shows the fork and a modern scikit-learn *can* reproduce the models. It does not make any
+given Colab runtime equivalent to the pinned environment, because that runtime is not under our
+control and may change at any time.
+
+**This is what the self-test is for.** Step 9 recomputes a fixed reference structure on every run
+and compares it against the published value, so each user sees whether their own environment is
+reproducing the models rather than having to trust a claim in this README.
+
+Step 1 detects Colab. On Colab it installs the packages that runtime supports; anywhere else it
+installs nothing, so a pinned environment is left exactly as it is.
 
 To build the pinned environment and give it a Jupyter kernel:
 
@@ -37,20 +58,12 @@ Then open the notebook with the `cipps_perm` kernel selected. `environment.yml` 
 the environment the models were trained in, so it carries no Jupyter packages; the second command
 adds the kernel without altering that record.
 
-The convenient route exists because `mordred` 1.2.0 requires numpy 1.x, which has no build for
-the Python version Colab now runs. `mordredcommunity`, the maintained fork, installs there and
-computes the same descriptors, with a small numerical difference that the notebook's self-test
-reports on every run. The 0.01 figure is what the self-test measured for its one reference
-structure; it is an observation, not a bound, and other molecules may differ a little more.
-It is negligible against the models' own error of 0.77 (PAMPA) and 0.57 (Caco-2), but use the
-pinned environment if you are reproducing published numbers.
-
 ## Contents
 
 | path | contents |
 |---|---|
 | `Predict_Peptide_Permeability.ipynb` | the predictor |
-| `02_splits/OD_butina_cutoff0.3/` | the exact train and test splits, as features and as structures |
+| `02_splits/OD_butina_cutoff0.3/` | the exact train and test splits, as model features (`*_features.csv`) and as SMILES (`*_withSMILES.csv`) |
 | `04_models_and_environment/` | the trained models, scalers, feature orders, and the conda environment |
 
 Split sizes: PAMPA 4,813 train / 1,204 test with 17 features; Caco-2 992 train / 248 test
@@ -68,8 +81,8 @@ paper. For reference, the counts at each stage were:
 | after excluding the 2013_CHUGAI source | 6,017 | not applicable |
 | split into train / test | 4,813 / 1,204 | 992 / 248 |
 
-What is included is the minimum needed to refit and check the models: the structures, the
-measured permeability, and the selected descriptors.
+What is included is the minimum needed to refit and check the models: the SMILES, the measured
+permeability, and the selected descriptors.
 
 ## How the predictor works
 
