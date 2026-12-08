@@ -1,8 +1,9 @@
 # Cyclic peptide membrane permeability — models, data and predictor
 
 Predicted log10 apparent permeability for two endpoints, PAMPA and Caco-2, from a SMILES
-string. This repository is the complete deposit: curated data, exact splits, trained models,
-the environment specification, and a notebook that runs the predictor.
+string. This repository holds the released deposit: the exact train and test splits, the
+trained models, the environment specification, and a notebook that runs the predictor.
+The curated source tables are not redistributed; see Curation below.
 
 ## Run the predictor, no installation
 
