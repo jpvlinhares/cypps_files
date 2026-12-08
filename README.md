@@ -123,7 +123,7 @@ A manuscript describing this work is in preparation. Until it appears, please ci
 repository together with the source database.
 
 **This repository**
-Archived at Zenodo: https://doi.org/10.5281/zenodo.CONCEPT_ID
+Archived at Zenodo: https://doi.org/10.5281/zenodo.24963217
 
 **Source database**
 Li, J.; Yanagisawa, K.; Sugita, M.; Fujie, T.; Ohue, M.; Akiyama, Y. CycPeptMPDB: A

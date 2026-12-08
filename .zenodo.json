@@ -1,0 +1,21 @@
+{
+    "upload_type": "software",
+    "access_right": "open",
+    "license": "mit",
+    "creators": [
+        {
+            "name": "Velloso, Joao",
+            "affiliation": "The University of Queensland"
+        }
+    ],
+    "keywords": [
+        "cyclic peptides",
+        "membrane permeability",
+        "PAMPA",
+        "Caco-2",
+        "machine learning",
+        "cheminformatics",
+        "QSAR",
+        "CycPeptMPDB"
+    ]
+}
