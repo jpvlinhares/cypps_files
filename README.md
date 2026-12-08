@@ -13,6 +13,38 @@ Paste SMILES, one per line, and run the cells. The notebook also runs offline fr
 clone or an unzipped archive — it looks for the data files beside itself before using the
 network.
 
+### Two ways to run it
+
+| | how | agreement with the published models |
+|---|---|---|
+| **convenient** | Colab, or `pip install mordredcommunity rdkit==2025.3.2 scikit-learn` | **0.01 log units** on the notebook's reference structure |
+| **exact** | the pinned environment in `04_models_and_environment/env/environment.yml` (Python 3.11, mordred 1.2.0, scikit-learn 1.2.1) | **bitwise identical** |
+
+Step 1 of the notebook detects Colab. On Colab it installs the packages that runtime supports;
+anywhere else it installs nothing, so a pinned environment is left exactly as it is.
+
+To build the pinned environment and give it a Jupyter kernel:
+
+```bash
+conda env create -f 04_models_and_environment/env/environment.yml
+```
+
+```bash
+conda install -n cipps_perm ipykernel
+```
+
+Then open the notebook with the `cipps_perm` kernel selected. `environment.yml` is the record of
+the environment the models were trained in, so it carries no Jupyter packages; the second command
+adds the kernel without altering that record.
+
+The convenient route exists because `mordred` 1.2.0 requires numpy 1.x, which has no build for
+the Python version Colab now runs. `mordredcommunity`, the maintained fork, installs there and
+computes the same descriptors, with a small numerical difference that the notebook's self-test
+reports on every run. The 0.01 figure is what the self-test measured for its one reference
+structure; it is an observation, not a bound, and other molecules may differ a little more.
+It is negligible against the models' own error of 0.77 (PAMPA) and 0.57 (Caco-2), but use the
+pinned environment if you are reproducing published numbers.
+
 ## Contents
 
 | path | contents |
